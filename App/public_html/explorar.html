@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NA - Explorar</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/explorar.css">
+</head>
+<body>
+    <!-- Navbar móvil -->
+    <nav class="navbar navbar-mobile d-lg-none sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <span class="text-danger fw-bold">NA</span> Explorar
+            </span>
+            <button class="btn btn-link" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Offcanvas menú móvil -->
+    <div class="offcanvas offcanvas-start offcanvas-mobile" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <span class="text-danger fw-bold">NA</span> App
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav class="nav flex-column gap-2">
+                <a href="index.html" class="nav-link-custom">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="explorar.html" class="nav-link-custom active">
+                    <i class="bi bi-compass-fill"></i>
+                    <span>Explorar</span>
+                </a>
+                <a href="#" class="nav-link-custom position-relative">
+                    <i class="bi bi-bell"></i>
+                    <span>Notificaciones</span>
+                    <span class="badge-notification">3</span>
+                </a>
+                <a href="#" class="nav-link-custom position-relative">
+                    <i class="bi bi-chat-dots"></i>
+                    <span>Mensajes</span>
+                    <span class="badge-notification badge-success">2</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-bookmark"></i>
+                    <span>Guardados</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-person"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-gear"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            
+            <div class="mt-4">
+                <button class="btn-theme-toggle w-100" onclick="toggleTheme()">
+                    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    <span id="themeText">Modo Oscuro</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar izquierda -->
+            <aside class="col-lg-2 d-none d-lg-block sidebar-left">
+                <div class="sticky-top pt-3">
+                    <div class="logo-desktop mb-4">
+                        <span class="text-danger fw-bold">NA</span> App
+                    </div>
+                    
+                    <nav class="nav flex-column gap-2">
+                        <a href="index.html" class="nav-link-custom">
+                            <i class="bi bi-house-door-fill"></i>
+                            <span>Inicio</span>
+                        </a>
+                        <a href="explorar.html" class="nav-link-custom active">
+                            <i class="bi bi-compass-fill"></i>
+                            <span>Explorar</span>
+                        </a>
+                        <a href="#" class="nav-link-custom position-relative">
+                            <i class="bi bi-bell"></i>
+                            <span>Notificaciones</span>
+                            <span class="badge-notification">3</span>
+                        </a>
+                        <a href="#" class="nav-link-custom position-relative">
+                            <i class="bi bi-chat-dots"></i>
+                            <span>Mensajes</span>
+                            <span class="badge-notification badge-success">2</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-bookmark"></i>
+                            <span>Guardados</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-person"></i>
+                            <span>Perfil</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-gear"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </nav>
+
+                    <div class="mt-4">
+                        <button class="btn-theme-toggle w-100" onclick="toggleTheme()">
+                            <i class="bi bi-moon-stars-fill" id="themeIconDesktop"></i>
+                            <span id="themeTextDesktop">Modo Oscuro</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Feed de videos (reels) -->
+            <main class="col-lg-7 col-12 explore-feed" id="exploreFeed">
+                <div class="reels-container" id="reelsContainer">
+                    <!-- Los reels se generan por JS -->
+                </div>
+            </main>
+
+            <!-- Sidebar derecha -->
+            <aside class="col-lg-3 d-none d-lg-block sidebar-right">
+                <div class="sticky-top pt-3">
+                    <div class="card sidebar-card mb-3">
+                        <div class="card-body">
+                            <h5 class="mb-3 fw-bold">
+                                <i class="bi bi-fire text-danger"></i>
+                                Tendencias
+                            </h5>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="trend-item">
+                                    <div class="trend-tag">#ViralNA</div>
+                                    <small class="text-muted">2.3M publicaciones</small>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-tag">#Tecnología</div>
+                                    <small class="text-muted">856K publicaciones</small>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-tag">#HumorRD</div>
+                                    <small class="text-muted">540K publicaciones</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h5 class="mb-3 fw-bold">
+                                <i class="bi bi-people text-danger"></i>
+                                Sugerencias
+                            </h5>
+                            <div class="d-flex flex-column gap-3">
+                                <div class="suggestion-item">
+                                    <div class="d-flex align-items-center gap-2 flex-grow-1">
+                                        <div class="suggestion-avatar">M</div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 fw-semibold small">@trujillo18k</h6>
+                                            <small class="text-muted">Creador de contenido</small>
+                                        </div>
+                                    </div>
+                                    <button class="btn-follow">Seguir</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Mini player flotante -->
+    <div id="miniPlayer" class="mini-player">
+        <video id="miniVideo" playsinline muted></video>
+        <div class="mini-player-controls">
+            <button class="btn-mini-close" onclick="closeMiniPlayer()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/explorar.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NA - Red Social</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+      <!-- Navbar móvil -->
+    <nav class="navbar navbar-mobile d-lg-none sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <span class="text-danger fw-bold">NA</span> App
+            </span>
+            <button class="btn btn-link" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Offcanvas menú móvil -->
+    <div class="offcanvas offcanvas-start offcanvas-mobile" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <span class="text-danger fw-bold">NA</span> App
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <nav class="nav flex-column gap-2">
+                <a href="#" class="nav-link-custom active">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="Explorar.html" class="nav-link-custom">
+                    <i class="bi bi-compass"></i>
+                    <span>Explorar</span>
+                </a>
+                <a href="#" class="nav-link-custom position-relative">
+                    <i class="bi bi-bell"></i>
+                    <span>Notificaciones</span>
+                    <span class="badge-notification">3</span>
+                </a>
+                <a href="#" class="nav-link-custom position-relative">
+                    <i class="bi bi-chat-dots"></i>
+                    <span>Mensajes</span>
+                    <span class="badge-notification badge-success">2</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-bookmark"></i>
+                    <span>Guardados</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-person"></i>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="nav-link-custom">
+                    <i class="bi bi-gear"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            
+            <div class="mt-4">
+                <button class="btn-theme-toggle w-100" onclick="toggleTheme()">
+                    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    <span id="themeText">Modo Oscuro</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar izquierda -->
+            <aside class="col-lg-2 col-xl-2 d-none d-lg-block sidebar-left">
+                <div class="sticky-top pt-3">
+                    <div class="logo-desktop mb-4">
+                        <span class="text-danger fw-bold">NA</span> App
+                    </div>
+                    
+                    <nav class="nav flex-column gap-2">
+                        <a href="#" class="nav-link-custom active">
+                            <i class="bi bi-house-door-fill"></i>
+                            <span>Inicio</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-compass"></i>
+                            <span>Explorar</span>
+                        </a>
+                        <a href="#" class="nav-link-custom position-relative">
+                            <i class="bi bi-bell"></i>
+                            <span>Notificaciones</span>
+                            <span class="badge-notification">3</span>
+                        </a>
+                        <a href="#" class="nav-link-custom position-relative">
+                            <i class="bi bi-chat-dots"></i>
+                            <span>Mensajes</span>
+                            <span class="badge-notification badge-success">2</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-bookmark"></i>
+                            <span>Guardados</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-person"></i>
+                            <span>Perfil</span>
+                        </a>
+                        <a href="#" class="nav-link-custom">
+                            <i class="bi bi-gear"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </nav>
+
+                    <div class="mt-4">
+                        <button class="btn-theme-toggle w-100" onclick="toggleTheme()">
+                            <i class="bi bi-moon-stars-fill" id="themeIconDesktop"></i>
+                            <span id="themeTextDesktop">Modo Oscuro</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Feed central -->
+            <main class="col-lg-6 col-xl-6 col-12 feed-container">
+                <div class="py-3">
+                    <!-- Barra de búsqueda -->
+                    <div class="mb-3">
+                        <div class="input-group search-bar-group">
+                            <span class="input-group-text bg-transparent border-0">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" class="form-control search-input" placeholder="Buscar en NA Network...">
+                        </div>
+                    </div>
+
+                    <!-- Crear post -->
+                    <div class="card post-card mb-3">
+                        <div class="card-body">
+                            <textarea class="form-control create-post-textarea" rows="3" placeholder="¿Qué está pasando?"></textarea>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                                <div class="d-flex gap-2 flex-wrap post-options-container">
+                                    <button class="btn-post-option" id="imageOption">
+                                        <i class="bi bi-image"></i>
+                                        <span class="d-none d-sm-inline">Imagen</span>
+                                    </button>
+                                    <button class="btn-post-option" id="videoOption">
+                                        <i class="bi bi-camera-video"></i>
+                                        <span class="d-none d-sm-inline">Video</span>
+                                    </button>
+                                    <button class="btn-post-option" data-bs-toggle="modal" data-bs-target="#pollModal">
+                                        <i class="bi bi-bar-chart"></i>
+                                        <span class="d-none d-sm-inline">Encuesta</span>
+                                    </button>
+                                    <button class="btn-post-option" id="locationOption">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span class="d-none d-sm-inline">Ubicación</span>
+                                    </button>
+                                </div>
+                                <button class="btn btn-publish">Publicar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Posts feed -->
+                    <div id="postsContainer">
+                        <!-- Post ejemplo -->
+                        <article class="card post-card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="d-flex gap-3">
+                                        <div class="avatar-circle">T</div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">Tú</h6>
+                                            <small class="text-muted">@tu · Ahora</small>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-link text-muted p-0">
+                                        <i class="bi bi-three-dots"></i>
+                                    </button>
+                                </div>
+                                
+                                <p class="post-text mb-3">Lil Nay La Tendencia..</p>
+                                
+                                <img src="https://via.placeholder.com/600x400/667eea/ffffff?text=Imagen+del+Post" alt="Post" class="post-image mb-3">
+                                
+                                <div class="post-actions-bar">
+                                    <button class="btn-action like-btn">
+                                        <i class="bi bi-heart"></i>
+                                        <span>1</span>
+                                    </button>
+                                    <button class="btn-action comment-btn">
+                                        <i class="bi bi-chat"></i>
+                                        <span>4</span>
+                                    </button>
+                                    <button class="btn-action repost-btn">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                        <span>0</span>
+                                    </button>
+                                    <button class="btn-action share-btn">
+                                        <i class="bi bi-share"></i>
+                                    </button>
+                                </div>
+
+                                <div class="comments-section d-none">
+                                    <div class="comment-item">
+                                        <strong class="text-danger">@alex_dev:</strong> Muy duro ese post 🔥
+                                    </div>
+                                    <div class="comment-item">
+                                        <strong class="text-danger">@maria_tech:</strong> Me encanta este proyecto ❤️
+                                    </div>
+                                </div>
+
+                                <div class="comment-input-group mt-3">
+                                    <input type="text" class="form-control comment-input" placeholder="Escribe un comentario...">
+                                    <button class="btn-send-comment">
+                                        <i class="bi bi-send-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Videos section -->
+                    <section class="card post-card mt-4">
+                        <div class="card-body">
+                            <h5 class="d-flex align-items-center gap-2 mb-4">
+                                <i class="bi bi-play-btn text-danger"></i>
+                                Videos Para Ti
+                            </h5>
+                            <div class="row g-3" id="videoGrid">
+                                <!-- Videos generados por JS -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+
+            <!-- Sidebar derecha -->
+            <aside class="col-lg-4 col-xl-4 d-none d-lg-block sidebar-right">
+                <div class="sticky-top pt-3">
+                    <!-- Tendencias -->
+                    <div class="card sidebar-card mb-3">
+                        <div class="card-body">
+                            <h5 class="mb-3 fw-bold">
+                                <i class="bi bi-fire text-danger"></i>
+                                Tendencias
+                            </h5>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="trend-item">
+                                    <div class="trend-tag">#ViralNA</div>
+                                    <small class="text-muted">2.3M publicaciones</small>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-tag">#Tecnología</div>
+                                    <small class="text-muted">856K publicaciones</small>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-tag">#HumorRD</div>
+                                    <small class="text-muted">540K publicaciones</small>
+                                </div>
+                                <div class="trend-item">
+                                    <div class="trend-tag">#Programación</div>
+                                    <small class="text-muted">425K publicaciones</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sugerencias -->
+                    <div class="card sidebar-card">
+                        <div class="card-body">
+                            <h5 class="mb-3 fw-bold">
+                                <i class="bi bi-people text-danger"></i>
+                                Sugerencias
+                            </h5>
+                            <div class="d-flex flex-column gap-3">
+                                <div class="suggestion-item">
+                                    <div class="d-flex align-items-center gap-2 flex-grow-1">
+                                        <div class="suggestion-avatar">M</div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 fw-semibold small">@trujillo18k</h6>
+                                            <small class="text-muted">Creador de contenido</small>
+                                        </div>
+                                    </div>
+                                    <button class="btn-follow">Seguir</button>
+                                </div>
+                                <div class="suggestion-item">
+                                    <div class="d-flex align-items-center gap-2 flex-grow-1">
+                                        <div class="suggestion-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">A</div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 fw-semibold small">@ana_design</h6>
+                                            <small class="text-muted">Diseñadora UI/UX</small>
+                                        </div>
+                                    </div>
+                                    <button class="btn-follow">Seguir</button>
+                                </div>
+                                <div class="suggestion-item">
+                                    <div class="d-flex align-items-center gap-2 flex-grow-1">
+                                        <div class="suggestion-avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">C</div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-0 fw-semibold small">@carlos_dev</h6>
+                                            <small class="text-muted">Full Stack Developer</small>
+                                        </div>
+                                    </div>
+                                    <button class="btn-follow">Seguir</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal Encuesta -->
+    <div class="modal fade" id="pollModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-custom">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-bar-chart-fill text-danger"></i>
+                        Crear Encuesta
+                    </h5>
+                    <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" class="form-control poll-input mb-3" id="pollQuestion" placeholder="Escribe tu pregunta...">
+                    <div id="pollOptionsContainer">
+                        <input type="text" class="form-control poll-input mb-2 poll-option-input" placeholder="Opción 1">
+                        <input type="text" class="form-control poll-input mb-2 poll-option-input" placeholder="Opción 2">
+                    </div>
+                    <button class="btn btn-outline-custom w-100 mb-3" onclick="addPollOption()">
+                        <i class="bi bi-plus-circle"></i>
+                        Agregar opción
+                    </button>
+                    <button class="btn btn-publish w-100" onclick="createPoll()" data-bs-dismiss="modal">
+                        <i class="bi bi-check-circle"></i>
+                        Crear Encuesta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JavaScript Files -->
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+/* Variables de colores - Tema Oscuro Rojo */
+:root {
+    /* Colores primarios rojos */
+    --primary-red: #dc2626;
+    --primary-red-light: #ef4444;
+    --primary-red-dark: #991b1b;
+    --primary-red-hover: #b91c1c;
+    
+    /* Colores de fondo oscuros */
+    --bg-dark: #0f0f0f;
+    --bg-card: #1a1a1a;
+    --bg-input: #262626;
+    --bg-input-focus: #2d2d2d;
+    
+    /* Colores de texto */
+    --text-primary: #ffffff;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+    
+    /* Colores de borde */
+    --border-dark: #404040;
+    --border-focus: var(--primary-red);
+    --border-accent: var(--primary-red-light);
+    
+    /* Colores de estado */
+    --success-bg: #052e16;
+    --success-text: #4ade80;
+    --error-bg: #450a0a;
+    --error-text: #f87171;
+    
+    /* Sombras */
+    --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    --shadow-hover: 0 20px 25px -5px rgba(220, 38, 38, 0.3);
+    --shadow-focus: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+/* Modo claro
+:root {
+
+    --primary-red: #dc2626;
+    --primary-red-light: #ef4444;
+    --primary-red-dark: #991b1b;
+    --primary-red-hover: #b91c1c;
+
+
+    --bg-dark: #fcfcfc;
+    --bg-card: #f1ebeb;
+    --bg-input: #cac7c7;
+    --bg-input-focus: #afafaf;
+    --bg-gradient1:#e4e4e4;
+    --bg-gradient2:#dadada;
+
+
+    --text-primary: #000000;
+    --text-secondary: #181818;
+    --text-muted: #2b2b2b;
+    
+
+    --border-dark: #ececec;
+    --border-focus: var(--primary-red);
+    --border-accent: var(--primary-red-light);
+    
+
+    --success-bg: #052e16;
+    --success-text: #4ade80;
+    --error-bg: #450a0a;
+    --error-text: #f87171;
+    
+
+    --shadow-card: 0 25px 50px -12px rgba(34, 34, 34, 0.8);
+    --shadow-hover: 0 20px 25px -5px rgba(220, 38, 38, 0.3);
+    --shadow-focus: 0 0 0 3px rgba(206, 36, 36, 0.2);
+}
+*/
+
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #1f1f1f 50%, #0a0a0a 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+/* Container principal */
+.container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-card);
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-dark);
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+
+}
+
+/* Logo */
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: var(--text-primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, var(--primary-red), var(--primary-red-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+input[type="email"], 
+input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-dark);
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+input[type="email"]:focus, 
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    background: var(--bg-input-focus);
+    box-shadow: var(--shadow-focus);
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: var(--text-muted);
+}
+
+/* Botón */
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+    color: var(--text-primary);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    background: linear-gradient(135deg, var(--primary-red-hover) 0%, var(--primary-red) 100%);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Enlaces */
+.toggle-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.toggle-link a {
+    color: var(--primary-red-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.toggle-link a:hover {
+    color: var(--primary-red);
+    text-decoration: underline;
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: 5px;
+}
+
+.forgot-password a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: var(--primary-red-light);
+}
+
+/* Mensajes de error y éxito */
+.error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+    border-left: 4px solid var(--error-text);
+}
+
+.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: none;
+    border-left: 4px solid var(--success-text);
+}
+
+/* Info demo */
+.demo-users {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--bg-input);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-red);
+    border: 1px solid var(--border-dark);
+}
+
+.demo-users h4 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.demo-users p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.demo-users p:last-child {
+    margin-bottom: 0;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+    
+    .logo h1 {
+        font-size: 24px;
+    }
+    
+    input[type="email"], 
+    input[type="password"] {
+        padding: 12px;
+        font-size: 16px; /* Evita zoom en iOS */
+    }
+    
+    .btn {
+        padding: 12px;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Efectos de hover mejorados */
+.form-group {
+    position: relative;
+}
+
+.form-group:hover label {
+    color: var(--primary-red-light);
+    transition: color 0.2s ease;
+}
+
+/* Scrollbar personalizada para navegadores webkit */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-red-light);
+}
+
+.divider {
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+    color: #b0b3b8;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.divider span {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0 20px;
+    backdrop-filter: blur(10px);
+}

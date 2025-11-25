@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración - NA</title>
+<style>
+    /* ===== Variables de color ===== */
+    :root {
+        --primary: #ff2b2b;
+        --secondary: #ff6666;
+        --radius: 12px;
+        --shadow: rgba(0,0,0,0.3);
+    }
+
+    /* ===== Reset básico ===== */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+
+    body {
+        background-image: url('https://img.pikbest.com/best/video_preview_img/2403/10052187-65e823057253b.jpg!w700wp');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        transition: background-color 0.4s, color 0.4s;
+        color: #1a1a1a; /* texto para modo claro por defecto */
+    }
+
+    /* ===== Panel principal ===== */
+    .config-panel {
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: var(--radius);
+        box-shadow: 0 8px 25px var(--shadow);
+        background-color: rgba(255,255,255,0.9); /* blanco modo claro */
+        backdrop-filter: blur(8px);
+        transition: background-color 0.4s, color 0.4s;
+    }
+    .config-panel h2 {
+        color: var(--primary);
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    /* ===== Secciones ===== */
+    .config-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border-radius: var(--radius);
+        background-color: rgba(245,245,245,0.9); /* blanco claro */
+        transition: background-color 0.4s;
+    }
+    .config-section:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px var(--shadow);
+    }
+    .config-section h3 {
+        color: #ff6666;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* ===== Inputs y selects ===== */
+    label {
+        display: flex;
+        flex-direction: column;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    input[type="text"],
+    input[type="email"],
+    select {
+        margin-top: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background-color: #fff;
+        color: #1a1a1a;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+    input:focus,
+    select:focus { outline: 2px solid var(--primary); }
+
+    /* ===== Botones ===== */
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+    .save-btn { background-color: var(--primary); color:#fff; }
+    .save-btn:hover { background-color: #ff4d4d; }
+    .danger-btn { background-color: #b00020; color:#fff; margin-right: 10px; }
+    .danger-btn:hover { background-color: #ff4040; }
+
+    /* ===== Toggle Switch ===== */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 52px;
+        height: 28px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top:0; left:0; right:0; bottom:0;
+        background-color:#888;
+        transition:0.4s;
+        border-radius: 34px;
+    }
+    .slider:before {
+        position: absolute;
+        content:"";
+        height:24px;
+        width:24px;
+        left:2px;
+        bottom:2px;
+        background-color:#fff;
+        transition:0.4s;
+        border-radius:50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+    /* ===== Wrapper para toggles alineados ===== */
+    .toggle-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+
+    /* ===== Modo oscuro ===== */
+    body.dark-mode {
+        color: #f5f5f5;
+    }
+    body.dark-mode .config-panel { background-color: rgba(30,30,30,0.95); }
+    body.dark-mode .config-section { background-color: rgba(50,50,50,0.95); }
+    body.dark-mode input, body.dark-mode select { background-color: #2a2a2a; color: #fff; border: 1px solid #555; }
+</style>
+</head>
+<body>
+
+<div class="config-panel">
+    <h2>⚙️ Configuración</h2>
+
+    <!-- ===== Cuenta ===== -->
+    <div class="config-section">
+        <h3>Cuenta</h3>
+        <label>Nombre de usuario
+            <input type="text" value="TuUsuario">
+        </label>
+        <label>Correo electrónico
+            <input type="email" value="tucorreo@email.com">
+        </label>
+        <button class="btn save-btn">Guardar cambios</button>
+    </div>
+
+    <!-- ===== Privacidad ===== -->
+    <div class="config-section">
+        <h3>Privacidad</h3>
+        <div class="toggle-wrapper">
+            <span>Mostrar perfil público</span>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="toggle-wrapper">
+            <span>Recibir notificaciones por correo</span>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- ===== Preferencias ===== -->
+    <div class="config-section">
+        <h3>Preferencias</h3>
+        <div class="toggle-wrapper">
+            <span>Modo Claro/Oscuro</span>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <label>Idioma
+            <select>
+                <option selected>Español</option>
+                <option>Inglés</option>
+            </select>
+        </label>
+    </div>
+
+    <!-- ===== Seguridad ===== -->
+    <div class="config-section">
+        <h3>Seguridad</h3>
+        <button class="btn danger-btn">Cambiar contraseña</button>
+        <button class="btn danger-btn">Cerrar sesión</button>
+    </div>
+</div>
+
+<script>
+    // Toggle modo claro / oscuro
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('change', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+</script>
+
+</body>
+</html>

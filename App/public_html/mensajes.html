@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensajes - NA</title>
+<style>
+    :root {
+        --primary: #ff2b2b;
+        --secondary: #ff6666;
+        --radius: 12px;
+        --shadow: rgba(0,0,0,0.3);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+
+    body {
+        background-image: url('https://substackcdn.com/image/fetch/$s_!uBpt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa510696e-e68d-4ac1-b044-362ec67489cc_1920x1080.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        transition: background-color 0.4s, color 0.4s;
+        color: #1a1a1a; /* texto para modo claro */
+    }
+
+    .panel {
+        max-width: 650px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: var(--radius);
+        box-shadow: 0 8px 25px var(--shadow);
+        background-color: rgba(255,255,255,0.9);
+        backdrop-filter: blur(8px);
+        transition: background-color 0.4s, color 0.4s;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 25px;
+        color: var(--primary);
+    }
+
+    .toggle-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 52px;
+        height: 28px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top:0; left:0; right:0; bottom:0;
+        background-color:#888;
+        transition:0.4s;
+        border-radius: 34px;
+    }
+    .slider:before {
+        position: absolute;
+        content:"";
+        height:24px;
+        width:24px;
+        left:2px;
+        bottom:2px;
+        background-color:#fff;
+        transition:0.4s;
+        border-radius:50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+    /* ===== Modo oscuro ===== */
+    body.dark-mode { color: #f5f5f5; }
+    body.dark-mode .panel { background-color: rgba(30,30,30,0.95); }
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>💬 Mensajes</h2>
+
+    <div class="toggle-wrapper">
+        <span>Recibir mensajes privados</span>
+        <label class="switch">
+            <input type="checkbox" checked id="privateMessages">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-wrapper">
+        <span>Notificaciones de chats grupales</span>
+        <label class="switch">
+            <input type="checkbox" checked id="groupChats">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-wrapper">
+        <span>Sonido de nuevos mensajes</span>
+        <label class="switch">
+            <input type="checkbox" id="messageSound">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="toggle-wrapper">
+        <span>Modo Claro/Oscuro</span>
+        <label class="switch">
+            <input type="checkbox" id="modeToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+</div>
+
+<script>
+    // Toggle modo claro / oscuro
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('change', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+
+    // Manejo de toggles de mensajes
+    const privateToggle = document.getElementById('privateMessages');
+    const groupToggle = document.getElementById('groupChats');
+    const soundToggle = document.getElementById('messageSound');
+
+    privateToggle.addEventListener('change', () => { console.log('Mensajes privados:', privateToggle.checked); });
+    groupToggle.addEventListener('change', () => { console.log('Chats grupales:', groupToggle.checked); });
+    soundToggle.addEventListener('change', () => { console.log('Sonido mensajes:', soundToggle.checked); });
+</script>
+
+</body>
+</html>
